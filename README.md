@@ -75,25 +75,19 @@ Possui valores únicos mapeando `product_category_name` (em português) para `pr
 
 Durante a resolução dos exercícios foram extraídos alguns insights.
 
-### Bloco A
-
-**Exercício 1:**
+**Bloco A - Exercício 1:**
 Existem pedidos com `order_status = 'delivered'` e `order_delivered_customer_date = ''`. Embora o exercício peça as mais recentes (ordem decrescente), optei por incluir o filtro `ood.order_delivered_customer_date <> ''` para evitar registros com data vazia, o que faria diferença caso a ordenação fosse crescente, onde valores vazios não representam uma data real de entrega.
 
-### Bloco B
-
-**Exercício 1:**
+**Bloco B - Exercício 1:**
 Ao usar `INNER JOIN` na tabela de tradução de categorias, itens de produtos sem categoria ou sem tradução ficam de fora. Ao testar com `LEFT JOIN` e comparar a contagem com o total de itens em ambos os casos, fica evidente que há itens vendidos sem categoria traduzida que só aparecem quando o `LEFT JOIN` é usado.
 
-**Exercício 2:**
+**Bloco B - Exercício 2:**
 Nesse exercício comparei a data estimada (`order_estimated_delivery_date`) com a data real de entrega (`order_delivered_customer_date`). Como essas colunas de data são armazenadas como texto (string no padrão YYYY-MM-DD HH:MM:SS) e a data de entrega possui strings vazias (''), adicionei o filtro `ood.order_delivered_customer_date <> ''` para evitar registros vazios na comparação. Já a data estimada não apresentou valores nulos nem strings vazias.
 
-**Exercício 5:**
+**Bloco B - Exercício 5:**
 Nesse exercício, não foi utilizado o `DISTINCT ood.order_id` para identificar os pedidos distintos em que o cliente e o vendedor são do mesmo estado, mas sim, sem o `DISTINCT`, pois há pedidos com mais de um vendedor do mesmo estado. O total de pedidos distintos é de 35.600, e os não distintos 40.756.
 
-### Bloco C
-
-**Exercício 4:**
+**Bloco C - Exercício 4:**
 Como `review_score` está associado ao pedido (`order_id`) e não a cada item ou vendedor, fazer `AVG(review_score)` direto após o `JOIN` entre pedidos, itens e avaliações faz com que pedidos com múltiplos itens repitam a mesma nota na média do vendedor. Na prática, isso altera o resultado do `HAVING AVG(...) < 3`: para o vendedor `d71d863e5ef30d94e440c11be17dcd8f`, por exemplo, a consulta direta resulta em 3.24 (ficando de fora), enquanto a pré-agregação por (`seller_id, order_id`) via CTE reduz o peso de pedidos com vários itens e resulta em 2.96 (entrando no filtro).
 
 ```sql
@@ -118,7 +112,7 @@ HAVING AVG(npa.avg_review) < 3
 ORDER BY avg_review DESC;
 ```
 
-**Exercício 7:**
+**Bloco C - Exercício 7:**
 Ao relacionar itens do pedido, produtos e pagamentos, pedidos com mais de um item ou com múltiplas formas de pagamento geram mais de uma linha para o mesmo pedido antes do `AVG(payment_installments)`. Para a categoria *pc_gamer*, por exemplo, há 10 linhas para 8 pedidos distintos: a média direta sobre as linhas resulta em 2.50 (25/10), enquanto a pré-agregação por (`category, order_id`) via CTE resulta em 2.88 (23/8).
 
 ```sql
@@ -142,17 +136,13 @@ GROUP BY mpa.category
 ORDER BY mpa.category;
 ```
 
-### Bloco D
-
-**Exercício 1:**
+**Bloco D - Exercício 1:**
 Para comparar o gasto total de cada cliente com a média geral por cliente em pedidos entregues (delivered), é preciso agrupar por `customer_unique_id` (e não por `customer_id`, que muda a cada pedido) e calcular a média geral dividindo o total pago por `COUNT(DISTINCT customer_unique_id)`, evitando distorções causadas por múltiplos pedidos ou múltiplas linhas de pagamento.
 
-**Exercício 4:**
+**Bloco D - Exercício 4:**
 Ao comparar o total de frete com o total de itens por pedido, pré-agregar por `order_id` em uma subquery dentro de `EXISTS` organiza melhor a comparação entre as duas somas, evita repetir agregações desnecessárias ao correlacionar com a consulta externa e ajuda a evitar a lentidão de uma subquery correlacionada.
 
-### Bloco F
-
-**Exercício 2:**
+**Bloco F - Exercício 2:**
 Ao calcular volume de avaliações e nota média por categoria com `JOIN` direto entre pedidos, itens, produtos e avaliações, `COUNT(DISTINCT oord.review_id)` evita inflar a contagem de avaliações, mas `AVG(oord.review_score)` ainda roda sobre as linhas multiplicadas por múltiplos itens do mesmo pedido, podendo distorcer a nota média da categoria. Logo, evitei usar apenas a CTE abaixo para resolução do exercício:
 
 ```sql
@@ -178,10 +168,8 @@ ORDER BY
 	vna.volume DESC;
 ```
 
-**Exercício 3:**
+**Bloco F - Exercício 3:**
 Calcular o frete médio por item e tirar a média simples entre os estados (consulta 1) mede algo diferente de somar o frete por pedido antes da média (consulta 2), além de atribuir o mesmo peso a cada estado independentemente do volume de pedidos.
 
-### Bloco H
-
-**Exercício 1:**
+**Bloco H - Exercício 1:**
 Juntar pedidos, itens e avaliações em uma única agregação pode distorcer a nota média (pois há pedidos com vários itens) ou esconder vendedores sem avaliação no período. Separar `faturamento_ticket` da pré-agregação da nota por pedido (`nota_por_pedido` e `nota_por_vendedor`) e usar `LEFT JOIN` mantém as métricas consistentes sem alterar dados.
