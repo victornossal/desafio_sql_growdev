@@ -4,7 +4,9 @@
 
 Este repositório contém a resolução do desafio de SQL da Growdev, que foi desenvolvido com o intuito de simular uma situação próxima à realidade do mercado de trabalho, na qual é preciso lidar com uma base de dados existente, compreender sua estrutura e transformar os dados disponíveis em respostas para questões de negócio.
 
-A base de dados utilizada foi a [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (aproximadamente 100 mil pedidos entre 2016 e 2018). Os exercícios resolvidos estão na pasta `scripts/` (`bloco_A.sql` a `bloco_I.sql`).
+A base de dados utilizada foi a [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (aproximadamente 100 mil pedidos entre 2016 e 2018).
+
+Os exercícios resolvidos estão na pasta `scripts/` (`bloco_A.sql` a `bloco_I.sql`).
 
 ## Metodologia
 
