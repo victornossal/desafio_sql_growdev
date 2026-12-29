@@ -13,7 +13,9 @@ A metodologia utilizada para resolver o desafio consistiu em três etapas:
 1. **Diagnóstico e mapeamento do banco de dados:** Inicialmente, o objetivo foi entender a estrutura das tabelas e seus relacionamentos, os tipos de dados, a existência de dados nulos ou strings vazias, e as cardinalidades.
 2. **Modelagem lógica:** Em seguida, foi feito o desenho do modelo lógico a partir dos relacionamentos inferidos na etapa anterior, servindo de guia para as consultas.
    ![Atenção: As cardinalidades apresentadas são referentes ao recorte dessa base de dados!](docs/modelo_logico.jpg)
-3. **Resolução dos exercícios e validação:** Por fim, foram resolvidos os exercícios do bloco A ao I com checagem dos resultados através de consultas. 
+   
+   **Atenção:** As cardinalidades apresentadas são referentes ao recorte dessa base de dados!
+1. **Resolução dos exercícios e validação:** Por fim, foram resolvidos os exercícios do bloco A ao I com checagem dos resultados através de consultas. 
 
 ## Ferramentas utilizadas
 
