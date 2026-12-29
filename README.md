@@ -25,20 +25,20 @@ A metodologia utilizada para resolver o desafio consistiu em três etapas:
 
 ## Estrutura do repositório
 
-- `docs/`
-  - [`modelo_logico.drawio`](docs/modelo_logico.drawio): Diagrama editável do modelo lógico no draw.io.
-  - [`modelo_logico.jpg`](docs/modelo_logico.jpg): Imagem do modelo lógico.
-- `scripts/`
-  - [`bloco_A.sql`](scripts/bloco_A.sql)
-  - [`bloco_B.sql`](scripts/bloco_B.sql)
-  - [`bloco_C.sql`](scripts/bloco_C.sql)
-  - [`bloco_D.sql`](scripts/bloco_D.sql)
-  - [`bloco_E.sql`](scripts/bloco_E.sql)
-  - [`bloco_F.sql`](scripts/bloco_F.sql)
-  - [`bloco_G.sql`](scripts/bloco_G.sql)
-  - [`bloco_H.sql`](scripts/bloco_H.sql)
-  - [`bloco_I.sql`](scripts/bloco_I.sql)
-- [`README.md`](README.md): Documentação do projeto, metodologia, diagnóstico e principais insights.
+- docs/
+  - [modelo_logico.drawio](docs/modelo_logico.drawio): Diagrama editável do modelo lógico no draw.io.
+  - [modelo_logico.jpg](docs/modelo_logico.jpg): Imagem do modelo lógico.
+- scripts/
+  - [bloco_A.sql](scripts/bloco_A.sql)
+  - [bloco_B.sql](scripts/bloco_B.sql)
+  - [bloco_C.sql](scripts/bloco_C.sql)
+  - [bloco_D.sql](scripts/bloco_D.sql)
+  - [bloco_E.sql](scripts/bloco_E.sql)
+  - [bloco_F.sql](scripts/bloco_F.sql)
+  - [bloco_G.sql](scripts/bloco_G.sql)
+  - [bloco_H.sql](scripts/bloco_H.sql)
+  - [bloco_I.sql](scripts/bloco_I.sql)
+- [README.md](README.md): Documentação do projeto, metodologia, diagnóstico e principais insights.
 
 ## Principais insights na exploração
 
